@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060a12" />
+    <title>ASHU.OS — Ashutosh Roy · AI &amp; Machine Learning</title>
+    <meta
+      name="description"
+      content="Ashutosh Roy’s interactive AI control room. Explore Python data tools, GitHub analysis and hands-on machine learning experiments."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="space.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('ashu.appearance') === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+    <script defer src="icons.js"></script>
+    <script defer src="snapshot.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="experiments.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <dialog id="boot" aria-label="Starting ASHU.OS">
+      <div class="bootWindow">
+        <div class="bootBar">
+          <span class="logo"><img src="mark.svg" alt="" />ASHU<span>.OS</span></span>
+          <button type="button" autofocus>Skip <kbd>Esc</kbd></button>
+        </div>
+        <div class="bootLines" aria-hidden="true">
+          <p><b>ashu ~ $</b> start portfolio</p>
+          <p><b>›</b> Neural core</p>
+          <p><b>›</b> Experiment Lab</p>
+          <p><b>›</b> Welcome, visitor<span>_</span></p>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      // Run the first-visit intro independently of the network and the demo scripts.
+      (() => {
+        const boot = document.getElementById('boot');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        try {
+          if (localStorage.getItem('ashu.bootSeen')) return;
+          localStorage.setItem('ashu.bootSeen', '1');
+        } catch {
+          return;
+        }
+        if (reduced.matches || !boot.showModal) return;
+        const dismiss = () => boot.close();
+        const timer = setTimeout(dismiss, 1180);
+        const skip = boot.querySelector('button');
+        skip.onclick = dismiss;
+        reduced.addEventListener('change', dismiss);
+        boot.onclose = () => {
+          clearTimeout(timer);
+          reduced.removeEventListener('change', dismiss);
+        };
+        boot.showModal();
+      })();
+    </script>
+    <a class="skip" href="#overview">Skip to content</a>
+    <header>
+      <div id="readProgress" aria-hidden="true"></div>
+      <div class="wrap topbar">
+        <a href="#overview" class="logo" aria-label="Ashutosh Roy home"
+          ><img alt="" src="mark.svg" />ASHU<span>.OS</span></a
+        >
+        <nav id="navigation" aria-label="Main navigation">
+          <a class="active" href="#overview">Overview</a><a href="#projects">Projects</a
+          ><a href="#skills">Skills</a><a href="#activity">Activity</a><a href="#about">About</a>
+        </nav>
+        <div class="tools">
+          <div class="askSlot">
+            <button id="ask" aria-haspopup="dialog" aria-label="Ask AI" title="Ask AI">
+              <i data-icon="sparkles"></i><span>Ask AI</span>
+            </button>
+          </div>
+          <button class="iconBtn" id="theme" aria-label="Switch theme" title="Switch theme">
+            <i data-icon="sun"></i>
+          </button>
+          <button id="termBtn" class="termBtn" aria-label="Open terminal" aria-haspopup="dialog">
+            <i data-icon="terminal"></i><span>Terminal</span><kbd>Ctrl K</kbd>
+          </button>
+          <button
+            id="menu"
+            class="iconBtn"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="overview">
+        <div class="wrap hero">
+          <div class="intro">
+            <div class="status"><b></b>Open to internships</div>
+            <h1>Ashutosh <span>Roy</span></h1>
+            <div class="role">
+              <i data-icon="terminal"></i> AI &amp; Machine Learning Student<span aria-hidden="true"></span>
+            </div>
+            <p>
+              I build Python tools to explore public data and interactive experiments that show how machine
+              learning works.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#projects">Explore projects <i data-icon="arrow-down"></i></a>
+              <a class="btn" href="Ashutosh-Roy-Resume.pdf" download><i data-icon="download"></i>Résumé</a>
+            </div>
+            <a class="github" href="https://github.com/Ashu1021" target="_blank" rel="noopener"
+              ><i data-icon="github"></i> GitHub <span>/</span> Ashu1021 <i data-icon="arrow-up-right"></i
+            ></a>
+          </div>
+          <div id="visual">
+            <div class="scope">
+              <canvas
+                id="core"
+                width="900"
+                height="900"
+                tabindex="0"
+                aria-label="Interactive neural sphere. Drag or use the arrow keys to rotate. Press Space to pause."
+              ></canvas>
+              <div id="coreSkills" role="group" aria-label="Filter projects by skill"></div>
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span
+              ><span class="tick br"></span>
+              <div class="figureTitle"><span>FIG. 01</span> &nbsp; NEURAL CORE</div>
+              <div class="rotate"><i data-icon="rotate-3d"></i> Drag to rotate · Select a skill</div>
+              <div class="coreButtons">
+                <button id="motion" class="iconBtn" aria-label="Pause rotation" title="Pause rotation">
+                  <i data-icon="pause"></i>
+                </button>
+                <button id="expand" class="iconBtn" aria-label="Expand sphere" title="Expand sphere">
+                  <i data-icon="maximize"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="band">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="label">01 / Projects</div>
+              <h2>Experiment Lab</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button aria-pressed="true" data-filter="all">All</button
+              ><button aria-pressed="false" data-filter="ml">Machine learning</button
+              ><button aria-pressed="false" data-filter="data">Data tools</button>
+            </div>
+          </div>
+          <div class="skillFilter" id="skillFilter" hidden>
+            <span role="status" id="matches"></span>
+            <button id="clearSkill" aria-label="Clear skill filter"></button>
+          </div>
+          <div class="projects" id="projectCards">
+            <article data-type="data" data-skills="Python,JavaScript,REST APIs,Charts">
+              <a
+                class="cover scopePreview"
+                href="devscope.html"
+                aria-label="Open DevScope"
+                target="_blank"
+                rel="noopener"
+                ><img src="devscope.png" alt="DevScope profile dashboard"
+              /></a>
+              <div class="text">
+                <div class="meta"><i data-icon="github"></i> GitHub analytics</div>
+                <h3>DevScope</h3>
+                <p>
+                  <strong>Which projects stand out across two profiles?</strong>
+                  Compare two GitHub profiles, explore repositories and see how activity changes over time.
+                </p>
+                <div class="tags">
+                  <b>Tools</b><span>Python</span><span>JavaScript</span><span>REST API</span>
+                </div>
+                <div class="cardLinks">
+                  <a href="devscope.html" target="_blank" rel="noopener"
+                    >Demo <i data-icon="arrow-up-right"></i></a
+                  ><a
+                    class="source"
+                    href="https://github.com/Ashu1021/-DevScope-GitHub-Profile-Analyzer/tree/main/v2"
+                    target="_blank"
+                    rel="noopener"
+                    ><i data-icon="code-xml"></i>Code</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article data-type="ml" data-skills="k-NN,JavaScript">
+              <button
+                class="cover learnPreview"
+                data-demo="knn"
+                aria-label="Open nearest neighbors experiment"
+              >
+                <canvas id="previewK" width="700" height="360"></canvas>
+              </button>
+              <div class="text">
+                <div class="meta"><i data-icon="network"></i> Machine learning</div>
+                <h3>Nearest Neighbors</h3>
+                <p>
+                  <strong>Can the same point get a different prediction?</strong>
+                  Change how many neighbors vote, place a new point and watch the decision boundary shift.
+                </p>
+                <button class="explain" data-demo="knn" data-explain aria-haspopup="dialog">
+                  <i data-icon="brain-circuit"></i> How it thinks <i data-icon="arrow-right"></i>
+                </button>
+                <div class="tags">
+                  <b>Tools</b><span>k-NN</span><span>Classification</span><span>JavaScript</span>
+                </div>
+                <div class="cardLinks">
+                  <button data-demo="knn">Demo <i data-icon="arrow-up-right"></i></button
+                  ><a class="source" href="experiments.js" target="_blank" rel="noopener"
+                    ><i data-icon="code-xml"></i>Code</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article data-type="data" data-skills="Python,pandas,Charts">
+              <button class="cover dataPreview" data-demo="marks" aria-label="Open missing data experiment">
+                <canvas id="previewM" width="700" height="360"></canvas>
+              </button>
+              <div class="text">
+                <div class="meta"><i data-icon="chart-column"></i> Data preparation</div>
+                <h3>Missing Marks</h3>
+                <p>
+                  <strong>Do gaps in the data skew a city comparison?</strong>
+                  See how replacing two missing scores with the overall mean changes one city’s average.
+                </p>
+                <div class="tags"><b>Tools</b><span>Python</span><span>pandas</span><span>CSV</span></div>
+                <div class="cardLinks">
+                  <button data-demo="marks">Demo <i data-icon="arrow-up-right"></i></button
+                  ><a
+                    class="source"
+                    href="https://github.com/Ashu1021/Python-Coding-Tasks/blob/main/task_2.py"
+                    target="_blank"
+                    rel="noopener"
+                    ><i data-icon="code-xml"></i>Code</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="band">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="label">02 / Skills</div>
+              <h2>Skill Network</h2>
+            </div>
+          </div>
+          <div class="panel skillPanel">
+            <div class="map" id="network" role="group" aria-label="Explore a skill"></div>
+            <div id="skillDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section id="activity" class="band">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="label">03 / GitHub</div>
+              <h2>Activity Monitor</h2>
+            </div>
+            <a class="inline" target="_blank" rel="noopener" href="https://github.com/Ashu1021"
+              >@Ashu1021 <i data-icon="arrow-up-right"></i
+            ></a>
+          </div>
+          <div class="panel monitor">
+            <div class="readings" id="stats"></div>
+            <div class="monitorLine">
+              <span id="fetchState" role="status"></span
+              ><button id="sync"><i data-icon="refresh-cw"></i> Refresh stats</button>
+            </div>
+            <div class="calendarHead">
+              <h3 id="calTitle">Contributions</h3>
+              <span id="calDates"></span>
+            </div>
+            <div class="calendarScroll" tabindex="0" aria-label="Contribution calendar">
+              <div id="calendar"></div>
+            </div>
+            <div class="calendarFoot">
+              <span id="readDate" aria-live="polite">Select a square to see the date and count.</span>
+              <div class="key">Less <b></b><b></b><b></b><b></b><b></b> More</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="band">
+        <div class="wrap profile">
+          <div>
+            <div class="label">04 / About</div>
+            <h2>Operator Profile</h2>
+            <p>
+              I’m Ashutosh Roy, a BCA student specializing in artificial intelligence and machine learning.
+              I’m interested in how data preparation affects the predictions a model makes.
+            </p>
+            <p>
+              I’m looking for an AI/ML internship where I can help prepare datasets, build visualizations
+              and evaluate models with a team.
+            </p>
+            <div class="actions">
+              <a class="btn primary" target="_blank" rel="noopener" href="https://github.com/Ashu1021"
+                ><i data-icon="github"></i>Find me on GitHub <i data-icon="arrow-up-right"></i></a
+              ><a class="btn" href="Ashutosh-Roy-Resume.pdf" download><i data-icon="download"></i>Résumé</a>
+            </div>
+          </div>
+          <div class="timeline">
+            <div>
+              <i data-icon="graduation-cap"></i><small>Education · Current</small>
+              <h3>BCA in AI &amp; Machine Learning</h3>
+              <p>Manav Rachna International Institute of Research and Studies</p>
+            </div>
+            <div>
+              <i data-icon="code-xml"></i><small>Practical work</small>
+              <h3>From raw data to dashboards</h3>
+              <p>Cleaning student records with pandas and building DevScope with Python and JavaScript.</p>
+            </div>
+            <div>
+              <i data-icon="target"></i><small>Next learning goal</small>
+              <h3>Model evaluation</h3>
+              <p>Compare ways to fill gaps in training data and measure their effect on unseen examples.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#overview"><img src="mark.svg" alt="" />ASHU<span>.OS</span></a
+        ><span>© Ashutosh Roy</span><a href="#overview">Back to top <i data-icon="arrow-up"></i></a>
+      </div>
+    </footer>
+    <dialog id="terminal" aria-labelledby="termTitle">
+      <div class="dialogHead">
+        <h2 id="termTitle"><i data-icon="terminal"></i> ASHU.OS Terminal</h2>
+        <button class="iconBtn" data-close aria-label="Close terminal"><i data-icon="x"></i></button>
+      </div>
+      <div id="log" role="log"></div>
+      <div id="cmdHint" aria-live="polite"></div>
+      <form id="cmdForm">
+        <label for="cmd">ashu ~ $</label
+        ><input
+          id="cmd"
+          aria-describedby="cmdHint"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type help"
+          maxlength="140"
+          autofocus
+        /><button aria-label="Run command" class="iconBtn"><i data-icon="arrow-right"></i></button>
+      </form>
+    </dialog>
+    <dialog id="assistant" aria-labelledby="chatTitle">
+      <div class="dialogHead">
+        <h2 id="chatTitle"><i data-icon="sparkles"></i> Portfolio assistant</h2>
+        <button class="iconBtn" data-close aria-label="Close assistant"><i data-icon="x"></i></button>
+      </div>
+      <div id="chat" role="log">
+        <p>
+          Ask me about Ashutosh’s projects, skills or internship goals. I match questions to answers saved
+          in this portfolio.
+        </p>
+      </div>
+      <div class="prompts">
+        <button>Show me the projects</button><button>Which skills?</button
+        ><button>How can I reach him?</button>
+      </div>
+      <form id="chatForm">
+        <input
+          id="question"
+          placeholder="Ask about Ashutosh…"
+          aria-label="Your question"
+          maxlength="260"
+          autocomplete="off"
+          required
+          autofocus
+        /><button aria-label="Send question"><i data-icon="send"></i></button>
+      </form>
+    </dialog>
+    <template id="pipelineTemplate">
+      <details class="pipeline">
+        <summary><i data-icon="brain-circuit"></i>How it thinks<i data-icon="chevron-right"></i></summary>
+        <ol class="away" aria-label="Nearest neighbors prediction steps">
+          <li><i data-icon="database"></i><strong>Data</strong><span id="dataStep"></span></li>
+          <li>
+            <i data-icon="layers"></i><strong>Preprocessing</strong
+            ><span>Keep both axes on the same scale.</span>
+          </li>
+          <li><i data-icon="network"></i><strong>Model</strong><span id="modelStep"></span></li>
+          <li><i data-icon="target"></i><strong>Prediction</strong><span id="predictionStep"></span></li>
+        </ol>
+      </details>
+    </template>
+    <dialog id="demo" aria-labelledby="demoTitle">
+      <div class="dialogHead">
+        <h2 id="demoTitle"></h2>
+        <button class="iconBtn" data-close aria-label="Close experiment"><i data-icon="x"></i></button>
+      </div>
+      <div id="demoContent"></div>
+    </dialog>
+  </body>
+</html>
