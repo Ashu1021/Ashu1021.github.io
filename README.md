@@ -1,6 +1,6 @@
 # ASHU.OS | Ashutosh Roy
 
-[Visit the live portfolio](https://ashu1021.github.io/) · [Download my résumé](https://ashu1021.github.io/Ashutosh-Roy-Resume.pdf)
+[Visit the live portfolio](https://ashu1021-portfolio.persistentalpaca128.chatgpt.site/) · [Download my résumé](https://ashu1021-portfolio.persistentalpaca128.chatgpt.site/Ashutosh-Roy-Resume.pdf)
 
 An AI and machine learning student portfolio with a rotating neural sphere, three project demos, an interactive skills map and a one-page résumé.
 
